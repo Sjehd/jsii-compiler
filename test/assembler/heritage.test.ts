@@ -78,6 +78,36 @@ describe('unresolvable heritage clauses', () => {
     }
 
     test.each(['@ts-expect-error', '@ts-ignore'])(
+      'a class extending a type with a suppressed error (%s)',
+      (directive) => {
+        expectBuildFailure({
+          'index.ts': `
+            export class Klass extends
+              // ${directive}
+              Unknown {
+              public readonly value = 'value';
+            }
+          `,
+        });
+      },
+    );
+
+    test.each(['@ts-expect-error', '@ts-ignore'])(
+      'an interface extending a type with a suppressed error (%s)',
+      (directive) => {
+        expectBuildFailure({
+          'index.ts': `
+            export interface IKlass extends
+              // ${directive}
+              Unknown {
+              readonly value: string;
+            }
+          `,
+        });
+      },
+    );
+
+    test.each(['@ts-expect-error', '@ts-ignore'])(
       'a class implementing a type with a suppressed error (%s)',
       (directive) => {
         expectBuildFailure({
